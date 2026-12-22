@@ -125,6 +125,11 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(53,230,255,.16);bac
     animation: cyberPulseOut 0.42s ease-out forwards;
   }
 
+  .hero .reveal {
+   opacity: 1;
+   transform: none;
+ }
+
   @keyframes cyberPulseOut {
     to {
       width: 58px;
