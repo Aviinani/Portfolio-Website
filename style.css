@@ -17,3 +17,176 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(53,230,255,.16);bac
 @media(max-width:760px){.nav-wrap{width:calc(100% - 34px);min-height:68px}.menu-toggle{display:block;margin-left:auto}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:rgba(5,10,18,.97);border-bottom:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.nav-links.open{display:grid}.nav-links a{font-size:.72rem}.section-shell{width:calc(100% - 36px)}.hero{padding:72px 0 54px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:42px}.hero-copy{max-width:680px}.hero h1{font-size:clamp(3.2rem,14vw,6rem)}.hero-console{max-width:430px;width:100%;margin:auto}.hero-scroll{margin-top:43px}.hero-index{bottom:18px}.section-block{padding:76px 0}.section-heading{align-items:start}.section-path{display:none}.about-layout,.contact-layout{grid-template-columns:1fr}.skills-grid,.projects-grid{grid-template-columns:1fr}.project-content p{min-height:0}.repo-strip{align-items:flex-start;flex-direction:column}.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{width:calc(100% - 36px);padding:20px 0;flex-wrap:wrap}.footer-inner>span:nth-child(2){order:4;width:100%}}
 @media(max-width:480px){body{font-size:16px}.section-shell{width:calc(100% - 30px)}.hero-description{font-size:1.05rem}.hero-facts{gap:16px 24px}.hero-facts strong{font-size:.62rem}.hero-actions{gap:10px}.button{padding:12px 13px;font-size:.65rem}.radar-wrap{height:220px;width:220px}.console-stats span{font-size:.48rem}.console-stats b{font-size:.58rem}.section-block{padding:65px 0}.section-heading h2{font-size:1.55rem}.terminal-content{padding:18px 14px;font-size:.7rem}.terminal-foot{font-size:.43rem}.about-copy{padding:22px}.experience-card{grid-template-columns:34px 1fr;gap:12px;padding:18px 14px}.timeline:before{left:17px}.timeline-marker{width:34px;height:34px;font-size:.68rem}.card-meta{align-items:flex-start;flex-direction:column;gap:4px}.experience-main h3{font-size:1.05rem}.experience-main p,.experience-main li{font-size:.94rem}.skill-panel{padding:21px}.cert-grid{grid-template-columns:1fr}.cert-card{min-height:0}.contact-copy{padding:25px}.contact-links{padding:10px 15px}.contact-links strong{font-size:.82rem}.footer-inner{gap:14px}.footer-inner .brand{font-size:.78rem}.footer-inner>span,.back-top{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* =========================================
+   CYBER // TACTICAL TARGETING CURSOR
+   AVINASH.SEC
+========================================= */
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  body,
+  a,
+  button {
+    cursor: none !important;
+  }
+
+  .cyber-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    z-index: 99999;
+    pointer-events: none;
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    transition: opacity .2s ease;
+    mix-blend-mode: screen;
+  }
+
+  .cyber-cursor.active {
+    opacity: 1;
+  }
+
+  /* Outer targeting ring */
+  .cyber-cursor .target-ring {
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(53, 230, 255, .8);
+    border-radius: 50%;
+    box-shadow:
+      0 0 8px rgba(53, 230, 255, .45),
+      inset 0 0 8px rgba(53, 230, 255, .12);
+    transition:
+      transform .25s ease,
+      border-color .25s ease,
+      box-shadow .25s ease;
+  }
+
+  /* Four tactical corner brackets */
+  .cyber-cursor .corner {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-color: #35e6ff;
+    border-style: solid;
+    filter: drop-shadow(0 0 4px #35e6ff);
+    transition: all .22s ease;
+  }
+
+  .cyber-cursor .corner.tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .cyber-cursor .corner.tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .cyber-cursor .corner.bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .cyber-cursor .corner.br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* Center targeting point */
+  .cyber-cursor .target-core {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ff3f81;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff3f81;
+  }
+
+  /* Small crosshair lines */
+  .cyber-cursor .crosshair {
+    position: absolute;
+    background: rgba(53, 230, 255, .7);
+  }
+
+  .cyber-cursor .crosshair.horizontal {
+    width: 54px;
+    height: 1px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: .35;
+  }
+
+  .cyber-cursor .crosshair.vertical {
+    width: 1px;
+    height: 54px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: .35;
+  }
+
+  /* Hover targeting mode */
+  .cyber-cursor.hovering .target-ring {
+    transform: scale(1.35);
+    border-color: #ff3f81;
+    box-shadow:
+      0 0 14px rgba(255, 63, 129, .65),
+      inset 0 0 10px rgba(255, 63, 129, .2);
+  }
+
+  .cyber-cursor.hovering .corner {
+    border-color: #ff3f81;
+    filter: drop-shadow(0 0 5px #ff3f81);
+  }
+
+  .cyber-cursor.hovering .corner.tl {
+    transform: translate(-3px, -3px);
+  }
+
+  .cyber-cursor.hovering .corner.tr {
+    transform: translate(3px, -3px);
+  }
+
+  .cyber-cursor.hovering .corner.bl {
+    transform: translate(-3px, 3px);
+  }
+
+  .cyber-cursor.hovering .corner.br {
+    transform: translate(3px, 3px);
+  }
+
+  /* Click targeting pulse */
+  .cyber-cursor.clicking .target-ring {
+    transform: scale(.65);
+    border-color: #ff3f81;
+    box-shadow: 0 0 22px #ff3f81;
+  }
+
+  .cyber-cursor.clicking .target-core {
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+
+  /* Hide cursor over browser text selection */
+  body.cyber-text-mode {
+    cursor: text !important;
+  }
+}
+
+/* Preserve native cursor on touch devices */
+@media (pointer: coarse) {
+  .cyber-cursor {
+    display: none !important;
+  }
+}
