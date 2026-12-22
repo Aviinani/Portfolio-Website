@@ -12,7 +12,7 @@
 
   /* Subtle ambient cyan spotlight following cursor */
   body::after {
-    content: "";
+    content: ""; 
     position: fixed;
     inset: 0;
     z-index: 1;
