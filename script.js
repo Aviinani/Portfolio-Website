@@ -15,7 +15,7 @@
   if (!finePointer || reduceMotion) return;
 
   // Create cursor interface
-  const cursor = document.createElement("div");
+  const cursor = document.createElement("div"); 
 
   cursor.className = "cyber-cursor";
 
