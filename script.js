@@ -4,7 +4,7 @@
 
   // Mobile navigation
   const menuButton = document.getElementById("menuToggle");
-  const nav = document.getElementById("navLinks");
+  const nav = document.getElementById("navLinks"); 
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
