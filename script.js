@@ -12,7 +12,7 @@
   reticle.className = "cyber-cursor-reticle";
   reticle.setAttribute("aria-hidden", "true");
 
-  document.body.append(reticle, dot);
+  document.body.append(reticle, dot); 
 
   let targetX = window.innerWidth / 2;
   let targetY = window.innerHeight / 2;
